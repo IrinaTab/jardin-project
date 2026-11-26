@@ -211,4 +211,202 @@ export const galleryItems: GalleryItem[] = [
       es: 'De rubio platino a castaño oscuro: puntas llenas, textura sedosa y micro-costuras de menos de un milímetro. Adaptadas al color de raíz del cliente.',
     },
   },
+  // ============================================
+  // work-12.webp — прямой парик темно-русого оттенка
+  // ============================================
+  {
+    id: 'work-12',
+    imageUrl: '/images/works/work-12.webp',
+    title: {
+      ru: 'Парик «Mocha Silk» прямой',
+      en: 'Mocha Silk Straight Wig',
+      es: 'Peluca Mocha Silk Recta',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Глубокий темно-русый оттенок с мягким каштановым подтоном. Идеально гладкая структура, шёлковая вставка в зоне пробора и естественная плотность по всей длине создают эффект абсолютной натуральности.',
+      en: 'A rich dark brown shade with a soft chestnut undertone. Perfectly sleek structure, a silk insert at the parting, and natural density throughout create an effect of absolute authenticity.',
+      es: 'Un tono castaño oscuro intenso con un suave matiz castaño. Estructura perfectamente lisa, inserción de seda en la raya y densidad natural en toda la longitud crean un efecto de autenticidad absoluta.',
+    },
+  },
+  // ============================================
+  // work-13.webp — вид сзади, теплый каштановый парик
+  // ============================================
+  {
+    id: 'work-13',
+    imageUrl: '/images/works/work-13.webp',
+    title: {
+      ru: 'Парик «Chocolate Gloss» прямой',
+      en: 'Chocolate Gloss Straight Wig',
+      es: 'Peluca Chocolate Gloss Recta',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Насыщенный шоколадно-каштановый оттенок с теплым подтоном и здоровым блеском. Прямая структура с естественной плотностью по всей длине и мягкой текстурой на кончиках. Идеально подходит для повседневного ношения и создания элегантного образа.',
+      en: 'A rich chocolate-chestnut shade with a warm undertone and healthy shine. Straight structure with natural density throughout and a soft texture at the ends. Perfect for everyday wear and creating an elegant look.',
+      es: 'Un tono castaño chocolate intenso con un matiz cálido y un brillo saludable. Estructura lisa con densidad natural en toda la longitud y una textura suave en las puntas. Perfecto para el uso diario y para crear un look elegante.',
+    },
+  },
+  // ============================================
+  // work-14.webp — прямой парик золотисто-русого оттенка
+  // ============================================
+  {
+    id: 'work-14',
+    imageUrl: '/images/works/work-14.webp',
+    title: {
+      ru: 'Парик «Golden Wheat» прямой',
+      en: 'Golden Wheat Straight Wig',
+      es: 'Peluca Golden Wheat Recta',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Теплый золотисто-русый оттенок, напоминающий спелую пшеницу. Идеально гладкая структура, естественный блеск и плотные концы создают эффект ухоженных натуральных волос. Отличный выбор для создания мягкого и женственного образа.',
+      en: 'A warm golden-blonde shade reminiscent of ripe wheat. A perfectly sleek structure, natural shine, and full ends create the effect of well-groomed natural hair. An excellent choice for a soft and feminine look.',
+      es: 'Un tono rubio dorado cálido que recuerda al trigo maduro. Una estructura perfectamente lisa, brillo natural y puntas llenas crean el efecto de un cabello natural bien cuidado. Una excelente opción para un look suave y femenino.',
+    },
+  },
+  // ============================================
+  // work-15.webp — вид сверху, демонстрация пробора
+  // ============================================
+  {
+    id: 'work-15',
+    imageUrl: '/images/works/work-15.webp',
+    title: {
+      ru: 'Парик «Golden Wheat»: деталь пробора',
+      en: 'Golden Wheat Wig: Parting Detail',
+      es: 'Peluca Golden Wheat: Detalle de la Raya',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Макросъемка пробора парика «Golden Wheat». Безупречная имитация естественного роста волос из кожи головы, тончайшая ручная работа и мягкий золотистый блеск. Демонстрация высочайшего качества постижерного изделия.',
+      en: 'Macro shot of the Golden Wheat wig parting. Impeccable imitation of natural hair growth from the scalp, delicate handwork, and soft golden shine. A demonstration of the highest quality postiche craftsmanship.',
+      es: 'Macro de la raya de la peluca Golden Wheat. Impecable imitación del crecimiento natural del cabello desde el cuero cabelludo, delicado trabajo manual y un suave brillo dorado. Una demostración de la más alta calidad de posticería.',
+    },
+  },
+  // ============================================
+  // work-16.webp — профиль смоляного черного парика
+  // ============================================
+  {
+    id: 'work-16',
+    imageUrl: '/images/works/work-16.webp',
+    title: {
+      ru: 'Парик «Obsidian Silk» профиль',
+      en: 'Obsidian Silk Wig Profile',
+      es: 'Perfil de Peluca Obsidian Silk',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Вид в профиль парика глубокого смоляного оттенка. Демонстрирует идеально гладкую структуру волос, естественное падение по линии лица и безупречную имитацию роста волос у висков. Элегантность в каждой детали.',
+      en: 'Profile view of a deep jet-black wig. Demonstrates the perfectly sleek hair structure, natural fall along the face line, and impeccable imitation of hair growth at the temples. Elegance in every detail.',
+      es: 'Vista de perfil de una peluca de tono negro azabache profundo. Demuestra la estructura perfectamente lisa del cabello, la caída natural a lo largo de la línea del rostro y la impecable imitación del crecimiento del cabello en las sienes. Elegancia en cada detalle.',
+    },
+  },
+  // ============================================
+  // work-17.webp — вид спереди, темно-каштановый парик
+  // ============================================
+  {
+    id: 'work-17',
+    imageUrl: '/images/works/work-17.webp',
+    title: {
+      ru: 'Парик «Dark Chestnut» с мягкой волной',
+      en: 'Dark Chestnut Soft Wave Wig',
+      es: 'Peluca Dark Chestnut con Onda Suave',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Глубокий темно-каштановый оттенок с едва уловимой мягкой волной. Естественная густота и идеально ровный пробор создают эффект абсолютной натуральности. Пряди у лица мягко обрамляют его, придавая образу элегантность и загадочность.',
+      en: 'A deep dark chestnut shade with a subtle soft wave. Natural density and a perfectly even parting create an effect of absolute authenticity. The strands around the face softly frame it, adding elegance and mystery to the look.',
+      es: 'Un tono castaño oscuro profundo con una sutil onda suave. La densidad natural y una raya perfectamente uniforme crean un efecto de autenticidad absoluta. Los mechones alrededor del rostro lo enmarcan suavemente, añadiendo elegancia y misterio al look.',
+    },
+  },
+  // ============================================
+  // work-18.webp — вид сверху, смоляной черный парик
+  // ============================================
+  {
+    id: 'work-18',
+    imageUrl: '/images/works/work-18.webp',
+    title: {
+      ru: 'Парик «Obsidian Black»: вид сверху',
+      en: 'Obsidian Black Wig: Top View',
+      es: 'Peluca Obsidian Black: Vista Superior',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Макросъемка пробора смоляного черного парика. Идеально ровная линия пробора, глубина цвета и здоровый блеск подчеркивают высочайшее качество изделия. Гладкая структура волос создает эффект абсолютной натуральности.',
+      en: 'Macro shot of a jet-black wig parting. The perfectly even parting line, color depth, and healthy shine highlight the highest quality of the product. The sleek hair structure creates an effect of absolute authenticity.',
+      es: 'Macro de la raya de una peluca negro azabache. La línea de raya perfectamente uniforme, la profundidad del color y el brillo saludable resaltan la más alta calidad del producto. La estructura lisa del cabello crea un efecto de autenticidad absoluta.',
+    },
+  },
+  // ============================================
+  // work-19.webp — вид спереди, смоляной черный парик
+  // ============================================
+  {
+    id: 'work-19',
+    imageUrl: '/images/works/work-19.webp',
+    title: {
+      ru: 'Парик «Obsidian Black» прямой',
+      en: 'Obsidian Black Straight Wig',
+      es: 'Peluca Obsidian Black Recta',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Классический прямой парик глубокого смоляного оттенка. Идеально ровный пробор и гладкая структура волос создают эффект ухоженных натуральных волос. Пряди мягко обрамляют лицо, подчеркивая элегантность образа.',
+      en: 'A classic straight wig in a deep jet-black shade. The perfectly even parting and sleek hair structure create the effect of well-groomed natural hair. The strands softly frame the face, emphasizing the elegance of the look.',
+      es: 'Una peluca recta clásica en un tono negro azabache profundo. La raya perfectamente uniforme y la estructura lisa del cabello crean el efecto de un cabello natural bien cuidado. Los mechones enmarcan suavemente el rostro, enfatizando la elegancia del look.',
+    },
+  },
+  // ============================================
+  // work-20.webp — профиль каштанового парика с мягкой волной
+  // ============================================
+  {
+    id: 'work-20',
+    imageUrl: '/images/works/work-20.webp',
+    title: {
+      ru: 'Парик «Dark Chestnut» профиль',
+      en: 'Dark Chestnut Wig Profile',
+      es: 'Perfil de Peluca Dark Chestnut',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Вид в профиль темно-каштанового парика с мягкой, естественной волной. Глубокий шоколадный оттенок и живая текстура создают эффект абсолютно натуральных волос. Элегантный образ, который подчеркивает черты лица.',
+      en: 'Profile view of a dark chestnut wig with a soft, natural wave. The deep chocolate shade and lively texture create the effect of absolutely natural hair. An elegant look that emphasizes facial features.',
+      es: 'Vista de perfil de una peluca castaño oscuro con una onda suave y natural. El tono chocolate profundo y la textura viva crean el efecto de un cabello absolutamente natural. Un look elegante que resalta los rasgos faciales.',
+    },
+  },
+  // ============================================
+  // work-21.webp — профиль каштанового парика, струящиеся волосы
+  // ============================================
+  {
+    id: 'work-21',
+    imageUrl: '/images/works/work-21.webp',
+    title: {
+      ru: 'Парик «Dark Chestnut» струящийся',
+      en: 'Dark Chestnut Flowing Wig',
+      es: 'Peluca Dark Chestnut Fluida',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Темно-каштановый парик с эффектом струящихся волос. Гладкая текстура и глубокий шоколадный оттенок создают ощущение дорогого и ухоженного натурального волоса. Идеально ложится по линии лица, подчеркивая его черты.',
+      en: 'A dark chestnut wig with a flowing hair effect. The smooth texture and deep chocolate shade create a feeling of expensive and well-groomed natural hair. It falls perfectly along the face line, emphasizing its features.',
+      es: 'Una peluca castaño oscuro con efecto de cabello fluido. La textura suave y el tono chocolate profundo crean una sensación de cabello natural caro y bien cuidado. Cae perfectamente a lo largo de la línea del rostro, resaltando sus rasgos.',
+    },
+  },
+  // ============================================
+  // work-22.webp — вид сзади, смоляной черный парик
+  // ============================================
+  {
+    id: 'work-22',
+    imageUrl: '/images/works/work-22.webp',
+    title: {
+      ru: 'Парик «Obsidian Black»: вид сзади',
+      en: 'Obsidian Black Wig: Back View',
+      es: 'Peluca Obsidian Black: Vista Trasera',
+    },
+    category: 'wigs',
+    description: {
+      ru: 'Вид сзади прямого парика глубокого смоляного оттенка. Демонстрирует идеально ровное полотно волос, густоту по всей длине и здоровый блеск. Естественная текстура на кончиках подчеркивает высокое качество изделия.',
+      en: 'Back view of a straight wig in a deep jet-black shade. Demonstrates a perfectly even sheet of hair, density throughout the length, and a healthy shine. The natural texture at the ends highlights the high quality of the product.',
+      es: 'Vista trasera de una peluca recta en un tono negro azabache profundo. Demuestra una lámina de cabello perfectamente uniforme, densidad en toda la longitud y un brillo saludable. La textura natural en las puntas resalta la alta calidad del producto.',
+    },
+  },
 ];
