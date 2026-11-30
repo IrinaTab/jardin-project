@@ -120,9 +120,9 @@ export interface GalleryItem {
   id: string;
   imageUrl: string;
   title: LocalizedText;
+  altText?: LocalizedText;
   category: string;
   description: LocalizedText;
-  /** Скрыть кнопку «Заказать похожее» в PhotoModal (для служебных фото) */
   hideOrderButton?: boolean;
 }
 

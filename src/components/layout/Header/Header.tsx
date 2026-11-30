@@ -1,6 +1,5 @@
-// src/components/layout/Header/Header.tsx
-
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Header.css';
 import { PageType, Language } from '../../../types';
 import { useLanguage } from '../../../context/LanguageContext';
@@ -26,38 +25,32 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (page: PageType) => {
-    onNavigate(page);
-    setMobileMenuOpen(false);
-  };
-
-  const navItems: { page: PageType; label: string }[] = [
-    { page: 'home', label: t.nav.home },
-    { page: 'about', label: t.nav.about },
-    { page: 'gallery', label: t.nav.gallery },
-    { page: 'course', label: t.nav.course },
-    { page: 'contacts', label: t.nav.contacts },
-    { page: 'calculator', label: t.nav.calculator },
+  const navItems: { page: PageType; label: string; path: string }[] = [
+    { page: 'home', label: t.nav.home, path: '/' },
+    { page: 'about', label: t.nav.about, path: '/about' },
+    { page: 'gallery', label: t.nav.gallery, path: '/gallery' },
+    { page: 'course', label: t.nav.course, path: '/course' },
+    { page: 'contacts', label: t.nav.contacts, path: '/contacts' },
+    { page: 'calculator', label: t.nav.calculator, path: '/calculator' },
   ];
 
   return (
     <header className={cn('site-header', isScrolled && 'site-header--scrolled')}>
       <div className="container site-header__container">
-        <Logo onClick={() => handleNavClick('home')} />
+        <Logo onClick={() => onNavigate('home')} />
 
         <nav className="header__nav" aria-label="Main navigation">
           {navItems.map((item) => (
-            <button
+            <Link
               key={item.page}
-              type="button"
+              to={item.path}
               className={cn(
                 'header__nav-link',
                 activePage === item.page && 'header__nav-link--active'
               )}
-              onClick={() => handleNavClick(item.page)}
             >
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
 
@@ -106,17 +99,17 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
         )}
       >
         {navItems.map((item) => (
-          <button
+          <Link
             key={item.page}
-            type="button"
+            to={item.path}
             className={cn(
               'header__mobile-link',
               activePage === item.page && 'header__mobile-link--active'
             )}
-            onClick={() => handleNavClick(item.page)}
+            onClick={() => setMobileMenuOpen(false)}
           >
             {item.label}
-          </button>
+          </Link>
         ))}
       </div>
     </header>

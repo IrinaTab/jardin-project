@@ -1,5 +1,3 @@
-// src/components/ui/GalleryItem/GalleryItem.tsx
-
 import React, { useState } from 'react';
 import './GalleryItem.css';
 import { GalleryItem as GalleryItemType } from '../../../types';
@@ -19,7 +17,7 @@ export const GalleryItem: React.FC<GalleryItemProps> = ({
   onClick,
   className = '',
 }) => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const [hasError, setHasError] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -36,6 +34,9 @@ export const GalleryItem: React.FC<GalleryItemProps> = ({
     e.stopPropagation();
     setIsExpanded((v) => !v);
   };
+
+  // Безопасно достаем altText. Если его нет — берем title.
+  const imageAlt = item.altText ? item.altText[language] : item.title[language];
 
   return (
     <div
@@ -57,7 +58,7 @@ export const GalleryItem: React.FC<GalleryItemProps> = ({
       {isVisible && !hasError ? (
         <img
           src={item.imageUrl}
-          alt={item.title[language]}
+          alt={imageAlt}
           className="gallery-card__img"
           loading="lazy"
           decoding="async"
@@ -74,7 +75,7 @@ export const GalleryItem: React.FC<GalleryItemProps> = ({
       <button
         type="button"
         className="gallery-card__zoom-btn"
-        aria-label="Увеличить фото"
+        aria-label={t.gallery.zoomPhoto}
         onClick={(e) => {
           e.stopPropagation();
           onClick(item);

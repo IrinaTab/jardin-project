@@ -14,6 +14,36 @@ export const es = {
     calculator: 'Calculadora',
     course: 'Curso',
   },
+  seo: {
+    home: {
+      title: 'Jardin — Atelier de Pelucas Premium | Pelucas Naturales',
+      description: 'Pelucas, postizos y cortinas hechos a mano exclusivos de cabello eslavo 100%. Imitación impecable del cuero cabelludo. Enfoque individual.',
+    },
+    gallery: {
+      title: 'Galería — Jardin | Pelucas y Postizos Hechos a Mano',
+      description: 'Ejemplos reales de productos elaborados: pelucas, postizos, cortinas. Macrofotografías de rayas y transformaciones de clientes.',
+    },
+    about: {
+      title: 'Sobre Nosotros — Jardin | Historia y Filosofía del Atelier',
+      description: 'Descubra la historia del atelier de pelucas premium Jardin. Nuestra experiencia, filosofía de trabajo artesanal y amor por el cabello natural.',
+    },
+    contacts: {
+      title: 'Contactos — Jardin | Ponte en Contacto',
+      description: 'Contacte con el atelier Jardin: teléfono, correo electrónico, mensajería y dirección del taller. Siempre estamos encantados de responder a sus preguntas.',
+    },
+    privacy: {
+      title: 'Política de Privacidad — Jardin',
+      description: 'Política de privacidad del atelier Jardin. Cómo recopilamos, utilizamos y protegemos sus datos personales.',
+    },
+    calculator: {
+      title: 'Calculadora de Precios — Jardin | Calcula tu Peluca',
+      description: 'Calcule el costo de una peluca, postizo o cortinas personalizados en línea. Elija longitud, densidad, color y categoría de cabello.',
+    },
+    course: {
+      title: 'Cursos de Posticería — Jardin | Formación',
+      description: 'Cursos de formación sobre la creación de pelucas, postizos y cortinas hechos a mano. Habilidades prácticas de los maestros del atelier Jardin.',
+    },
+  },
   hero: {
     badge: 'Atelier de Posticería de Lujo',
     title: 'El Arte de la Transformación Natural',
@@ -253,6 +283,12 @@ export const es = {
     showcase1: 'Foto del taller',
     showcase2: 'Vídeo del proceso',
     showcase3: 'Detalles del trabajo',
+    atelierPhotoTitle: 'Taller Jardin',
+    atelierPhotoDesc: 'El espacio de trabajo del atelier: herramientas, paletas, bocetos y piezas terminadas. Cada obra nace aquí.',
+    processVideoTitle: 'Vídeo del Proceso',
+    processVideoDesc: 'Cómo se elabora una pieza posticera: desde la selección del cabello hasta la ventilación final.',
+    detailsPhotoTitle: 'Detalles del Trabajo',
+    detailsPhotoDesc: 'Primer plano: ventilación a mano, micro-tul, herramientas de la maestra. Los detalles más pequeños forman la calidad de cada pieza.',
   },
   galleryPage: {
     label: 'Obras de autor exclusivas',

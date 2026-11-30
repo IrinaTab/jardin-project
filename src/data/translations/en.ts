@@ -14,6 +14,36 @@ export const en = {
     calculator: 'Calculator',
     course: 'Course',
   },
+  seo: {
+    home: {
+      title: 'Jardin — Premium Hair Atelier | Natural Wigs',
+      description: 'Exclusive handcrafted wigs, hairpieces, and wefts from 100% Slavic hair. Impeccable scalp imitation. Individual approach.',
+    },
+    gallery: {
+      title: 'Gallery — Jardin | Handcrafted Wigs and Hairpieces',
+      description: 'Real examples of crafted products: wigs, hairpieces, wefts. Macro shots of partings and client transformations.',
+    },
+    about: {
+      title: 'About Us — Jardin | Atelier History and Philosophy',
+      description: 'Discover the history of the premium Jardin hair atelier. Our experience, philosophy of handcrafting, and love for natural hair.',
+    },
+    contacts: {
+      title: 'Contacts — Jardin | Get in Touch',
+      description: 'Contact Jardin atelier: phone, email, messengers, and workshop address. We are always happy to answer your questions.',
+    },
+    privacy: {
+      title: 'Privacy Policy — Jardin',
+      description: 'Jardin atelier privacy policy. How we collect, use, and protect your personal data.',
+    },
+    calculator: {
+      title: 'Price Calculator — Jardin | Calculate Your Wig',
+      description: 'Calculate the cost of a custom wig, hairpiece, or wefts online. Choose length, density, color, and hair category.',
+    },
+    course: {
+      title: 'Postiche Craft Courses — Jardin | Training',
+      description: 'Training courses on creating handcrafted wigs, hairpieces, and wefts. Practical skills from Jardin atelier masters.',
+    },
+  },
   hero: {
     badge: 'Luxury Postiche Atelier',
     title: 'The Art of Flawless Natural Hair',
@@ -253,6 +283,12 @@ export const en = {
     showcase1: 'Workshop Photo',
     showcase2: 'Process Video',
     showcase3: 'Work Details',
+    atelierPhotoTitle: 'Jardin Workshop',
+    atelierPhotoDesc: 'The atelier workspace: tools, palettes, sketches and finished pieces. Every creation is born here.',
+    processVideoTitle: 'Process Video',
+    processVideoDesc: 'How a postiche piece is made: from hair selection to final hand-ventilation.',
+    detailsPhotoTitle: 'Work Details',
+    detailsPhotoDesc: 'Close-up: hand ventilation, micro-lace, master\'s tools. The smallest details shape the quality of every piece.',
   },
   galleryPage: {
     label: 'Exclusive author works',

@@ -1,6 +1,5 @@
-// src/components/layout/Footer/Footer.tsx
-
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 import { PageType } from '../../../types';
 import { useLanguage } from '../../../context/LanguageContext';
@@ -23,13 +22,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     { href: contactInfo.facebook, label: 'Facebook', icon: 'facebook' as const },
   ];
 
-  const navLinks: { page: PageType; label: string }[] = [
-    { page: 'home', label: t.nav.home },
-    { page: 'about', label: t.nav.about },
-    { page: 'gallery', label: t.nav.gallery },
-    { page: 'course', label: t.nav.course },
-    { page: 'contacts', label: t.nav.contacts },
-    { page: 'calculator', label: t.nav.calculator },
+  const navLinks: { page: PageType; label: string; path: string }[] = [
+    { page: 'home', label: t.nav.home, path: '/' },
+    { page: 'about', label: t.nav.about, path: '/about' },
+    { page: 'gallery', label: t.nav.gallery, path: '/gallery' },
+    { page: 'course', label: t.nav.course, path: '/course' },
+    { page: 'contacts', label: t.nav.contacts, path: '/contacts' },
+    { page: 'calculator', label: t.nav.calculator, path: '/calculator' },
   ];
 
   return (
@@ -62,9 +61,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="footer__links-list">
               {navLinks.map((item) => (
                 <li key={item.page} className="footer__link-item">
-                  <button type="button" onClick={() => onNavigate(item.page)}>
+                  <Link to={item.path}>
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -96,9 +95,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="footer__bottom">
           <div className="footer__copyright">{t.footer.copyright}</div>
           <div className="footer__legal-links">
-            <button type="button" onClick={() => onNavigate('privacy')}>
+            <Link to="/privacy">
               {t.footer.privacyPolicy}
-            </button>
+            </Link>
             <span>{t.footer.madeWithLove}</span>
           </div>
         </div>

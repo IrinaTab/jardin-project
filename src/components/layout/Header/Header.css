@@ -316,3 +316,9 @@
     padding: 6px;
   }
 }
+
+/* Сброс стилей для ссылок навигации */
+.header__nav-link,
+.header__mobile-link {
+  text-decoration: none;
+}

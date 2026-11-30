@@ -238,3 +238,10 @@
     gap: var(--space-xs);
   }
 }
+
+/* Сброс стилей для ссылок в футере */
+.footer__link-item a,
+.footer__legal-links a {
+  text-decoration: none;
+  color: inherit;
+}

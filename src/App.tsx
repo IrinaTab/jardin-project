@@ -1,7 +1,7 @@
-// src/App.tsx
-
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { PageType } from './types';
+import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import { ModalProvider } from './context/ModalContext';
@@ -27,68 +27,53 @@ const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage').t
 const CalculatorPage = React.lazy(() => import('./pages/CalculatorPage').then(m => ({ default: m.CalculatorPage })));
 const CoursePage = React.lazy(() => import('./pages/CoursePage').then(m => ({ default: m.CoursePage })));
 
-const VALID_PAGES: PageType[] = [
-  'home',
-  'gallery',
-  'about',
-  'contacts',
-  'privacy',
-  'calculator',
-  'course',
-];
+// Вспомогательный компонент для скролла наверх при смене страницы
+const ScrollToTopOnNavigate = () => {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const AppContent: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageType>(() => {
-    const hash = window.location.hash.replace('#', '').toLowerCase();
-    return VALID_PAGES.includes(hash as PageType) ? (hash as PageType) : 'home';
-  });
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const scrollToTop = () => {
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    });
+  // Преобразуем путь в PageType для передачи в Header
+  const getCurrentPage = (): PageType => {
+    const path = location.pathname.replace('/', '');
+    return (path || 'home') as PageType;
   };
 
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (VALID_PAGES.includes(hash as PageType)) {
-        setCurrentPage(hash as PageType);
-        scrollToTop();
-      } else if (!hash) {
-        setCurrentPage('home');
-        scrollToTop();
-      }
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  const currentPage = getCurrentPage();
 
   const handleNavigate = (page: PageType) => {
-    setCurrentPage(page);
     if (page === currentPage) {
-      scrollToTop();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
-    window.location.hash = page === 'home' ? '' : page;
-    scrollToTop();
+    navigate(page === 'home' ? '/' : `/${page}`);
   };
 
   return (
     <div className="app-root">
+      <ScrollToTopOnNavigate />
       <Header activePage={currentPage} onNavigate={handleNavigate} />
 
       <main className="app-main">
-        {/* Suspense показывает лоадер, пока грузится код страницы */}
         <Suspense fallback={<PageLoader />}>
-          {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
-          {currentPage === 'gallery' && <GalleryPage onNavigate={handleNavigate} />}
-          {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
-          {currentPage === 'contacts' && <ContactsPage onNavigate={handleNavigate} />}
-          {currentPage === 'privacy' && <PrivacyPolicyPage onNavigate={handleNavigate} />}
-          {currentPage === 'calculator' && <CalculatorPage onNavigate={handleNavigate} />}
-          {currentPage === 'course' && <CoursePage onNavigate={handleNavigate} />}
+          <Routes>
+            <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
+            <Route path="/gallery" element={<GalleryPage onNavigate={handleNavigate} />} />
+            <Route path="/about" element={<AboutPage onNavigate={handleNavigate} />} />
+            <Route path="/contacts" element={<ContactsPage onNavigate={handleNavigate} />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage onNavigate={handleNavigate} />} />
+            <Route path="/calculator" element={<CalculatorPage onNavigate={handleNavigate} />} />
+            <Route path="/course" element={<CoursePage onNavigate={handleNavigate} />} />
+            {/* Редирект для неизвестных путей */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </Suspense>
       </main>
 
@@ -113,13 +98,17 @@ const AppContent: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <LanguageProvider>
-      <CartProvider>
-        <ModalProvider>
-          <AppContent />
-        </ModalProvider>
-      </CartProvider>
-    </LanguageProvider>
+    <HelmetProvider>
+      <BrowserRouter>
+        <LanguageProvider>
+          <CartProvider>
+            <ModalProvider>
+              <AppContent />
+            </ModalProvider>
+          </CartProvider>
+        </LanguageProvider>
+      </BrowserRouter>
+    </HelmetProvider>
   );
 };
 
