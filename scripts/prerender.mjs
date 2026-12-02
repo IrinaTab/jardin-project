@@ -38,17 +38,39 @@ const MIME = {
     '.mp4': 'video/mp4',
 };
 
-function findExecutable() {
+// --- Поиск браузера ---
+
+function findSystemBrowser() {
     const candidates = [
         process.env.CHROME_PATH,
         'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
         'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
         'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
         'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+        // Linux (Vercel, CI)
+        '/usr/bin/google-chrome',
+        '/usr/bin/google-chrome-stable',
+        '/usr/bin/chromium-browser',
+        '/usr/bin/chromium',
+        '/snap/bin/chromium',
     ].filter(Boolean);
 
     for (const p of candidates) {
         if (existsSync(p)) return p;
+    }
+    return null;
+}
+
+// Пробуем найти Chromium, поставляемый пакетом puppeteer (полным, не core).
+async function findPuppeteerBrowser() {
+    try {
+        const { default: puppeteerFull } = await import('puppeteer');
+        const executablePath = puppeteerFull.executablePath();
+        if (executablePath && existsSync(executablePath)) {
+            return executablePath;
+        }
+    } catch {
+        // пакет puppeteer не установлен — это нормально
     }
     return null;
 }
@@ -88,11 +110,30 @@ function startServer() {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-    const executablePath = findExecutable();
+    // 1) Системный браузер (локальная машина, Windows/macOS/Linux)
+    let executablePath = findSystemBrowser();
+    let launchArgs = [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--no-proxy-server',
+    ];
+
+    // 2) Chromium из пакета puppeteer (серверные окружения: Vercel, CI)
     if (!executablePath) {
-        console.error('❌ Не найден Chrome/Edge в системе. Укажите путь в переменной CHROME_PATH.');
-        process.exit(1);
+        console.log('🔍 Системный Chrome/Edge не найден, пробуем Chromium из puppeteer...');
+        executablePath = await findPuppeteerBrowser();
     }
+
+    // 3) Браузера нет вообще — пропускаем пре-рендер, НЕ роняя сборку
+    if (!executablePath) {
+        console.warn('⚠️  Chrome/Edge/Chromium не найдены — пре-рендер пропущен.');
+        console.warn('   Сборка продолжается: страницы будут рендериться на клиенте,');
+        console.warn('   статический HTML берётся из dist/index.html.');
+        process.exit(0);
+    }
+
     console.log(`🌐 Браузер: ${executablePath}`);
 
     const server = await startServer();
@@ -101,13 +142,7 @@ async function main() {
     const browser = await puppeteer.launch({
         executablePath,
         headless: true,
-        args: [
-            '--no-sandbox',
-            '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage',
-            '--disable-gpu',
-            '--no-proxy-server',
-        ],
+        args: launchArgs,
     });
 
     let failed = 0;
