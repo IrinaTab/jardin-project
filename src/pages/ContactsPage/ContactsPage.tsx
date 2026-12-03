@@ -13,6 +13,7 @@ import { sendRequest } from '../../utils/sendRequest';
 import { useAntiSpam } from '../../hooks/useAntiSpam';
 import { HoneypotField } from '../../components/ui/HoneypotField';
 import { Seo } from '../../components/seo/Seo';
+import { trackEvent } from '../../lib/analytics';
 
 export interface ContactsPageProps {
   onNavigate: (page: PageType) => void;
@@ -89,6 +90,11 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({ onNavigate }) => {
     setIsSubmitting(false);
     if (res.success) {
       setIsSuccess(true);
+      trackEvent('generate_lead', {
+        form: 'contact_form',
+        form_type: 'contact',
+        page_language: language,
+      });
       setName('');
       setPhone('');
       setEmail('');
