@@ -83,7 +83,6 @@ export const Hero: React.FC<HeroProps> = ({ onOrderClick, onShopClick }) => {
               width="800"
               height="1200"
               loading="eager"
-              fetchPriority="high"
               decoding="async"
             />
           </div>

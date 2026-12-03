@@ -26,7 +26,6 @@ export const Logo: React.FC<LogoProps> = ({
             width="685"
             height="382"
             decoding="async"
-            fetchPriority="high"
         />
     );
 
