@@ -1,4 +1,7 @@
-type EventParams = Record<string, string | number | boolean | undefined>;
+type EventParams = Record<string, EventParamsValue>;
+
+type EventParamsValue = string | number | boolean | undefined | EventParamsValue[] | { [key: string]: EventParamsValue };
+
 
 /**
  * Отправляет событие в dataLayer — его подхватывает GTM

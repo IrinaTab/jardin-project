@@ -1,5 +1,3 @@
-// src/components/sections/CustomOrder/CustomOrder.tsx
-
 import React, { useState, useMemo } from 'react';
 import './CustomOrder.css';
 import { productShapes } from '../../../data/services';
@@ -20,6 +18,7 @@ import { Button } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
 import { formatPrice } from '../../../utils/formatPrice';
 import { cn } from '../../../utils/cn';
+import { trackEvent } from '../../../lib/analytics';
 
 export interface CustomOrderProps {
   className?: string;
@@ -96,6 +95,26 @@ export const CustomOrder: React.FC<CustomOrderProps> = ({ className = '' }) => {
       colorHex: currentColor.hex,
       quantity,
       unitPrice: price.finalPrice,
+    });
+    trackEvent('add_to_cart', {
+      currency: 'EUR',
+      value: price.finalPrice * quantity,
+      service_type: currentShape.id,
+      hair_category: hairCategoryId,
+      hair_color: currentColor.id,
+      length_cm: selectedLength,
+      quantity,
+      page_language: language,
+      items: [
+        {
+          item_id: currentShape.id,
+          item_name: currentShape.name[language],
+          item_category: hairCategoryId,
+          item_variant: currentColor.id,
+          price: price.finalPrice,
+          quantity,
+        },
+      ],
     });
     setJustAdded(true);
     setQuantity(1);
