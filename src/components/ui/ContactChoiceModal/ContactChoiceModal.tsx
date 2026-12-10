@@ -5,10 +5,11 @@ import { useModal } from '../../../context/ModalContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { contactInfo } from '../../../data/contacts';
 import { Icon } from '../Icon';
+import { trackEvent } from '../../../lib/analytics';
 
 export const ContactChoiceModal: React.FC = () => {
   const { isContactChoiceOpen, closeContactChoiceModal, contactChoiceData } = useModal();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <Modal
@@ -24,6 +25,7 @@ export const ContactChoiceModal: React.FC = () => {
           rel="noopener noreferrer"
           className="contact-choice-item"
           onClick={() => {
+            trackEvent('contact_click', { method: 'telegram', page_language: language });
             contactChoiceData?.onSelectMethod?.('telegram');
             closeContactChoiceModal();
           }}
@@ -46,6 +48,7 @@ export const ContactChoiceModal: React.FC = () => {
           rel="noopener noreferrer"
           className="contact-choice-item"
           onClick={() => {
+            trackEvent('contact_click', { method: 'whatsapp', page_language: language });
             contactChoiceData?.onSelectMethod?.('whatsapp');
             closeContactChoiceModal();
           }}
@@ -66,6 +69,7 @@ export const ContactChoiceModal: React.FC = () => {
           href={`tel:${contactInfo.phoneRaw}`}
           className="contact-choice-item"
           onClick={() => {
+            trackEvent('contact_click', { method: 'phone', page_language: language });
             contactChoiceData?.onSelectMethod?.('phone');
             closeContactChoiceModal();
           }}
