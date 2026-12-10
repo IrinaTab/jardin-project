@@ -11,6 +11,7 @@ import { formatPhone, isValidPhone } from '../../../utils/formatPhone';
 import { sendRequest } from '../../../utils/sendRequest';
 import { useAntiSpam } from '../../../hooks/useAntiSpam';
 import { HoneypotField } from '../HoneypotField';
+import { trackEvent } from '../../../lib/analytics';
 
 export interface RequestFormModalProps {
   onNavigateToPrivacy?: () => void;
@@ -73,6 +74,11 @@ export const RequestFormModal: React.FC<RequestFormModalProps> = ({ onNavigateTo
     setIsSubmitting(false);
     if (res.success) {
       setIsSuccess(true);
+      trackEvent('generate_lead', {
+        form_type: formType,
+        preferred_method: method,
+        page_language: language,
+      });
       setName(''); setPhone(''); setEmail(''); setMessage(''); setAgreed(false); setHoneypot('');
     } else {
       setErrorMsg(t.errors.generalError);
